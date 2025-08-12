@@ -1,8 +1,10 @@
-﻿requirejs.config({
+requirejs.config({
     shim: {
+        "extensions/PathSankey/d3.min": {
+            exports: "d3"
+        },
         "extensions/PathSankey/sankeymore": {
-            deps: ["extensions/PathSankey/d3.min"],
-            exports: 'd3.sankey'
+            deps: ["extensions/PathSankey/d3.min"]
         }
     }
 });
@@ -60,7 +62,7 @@ define(
                                     flowMax: {
                                         type: "integer",
                                         label: "Flow max (10 to 2000)",
-                                        ref: "flowMax (max is 2000)",
+                                        ref: "flowMax",
                                         defaultValue: 500,
                                         min: 10,
                                         max: 2000
@@ -260,8 +262,13 @@ define(
                         '#74c476', '#a1d99b', '#c7e9c0', '#756bb1', '#9e9ac8', '#bcbddc', '#dadaeb', '#636363', '#969696', '#bdbdbd', '#d9d9d9'];
                 }
 
-                var flowColor = layout.flowColorCustom.color;
+                var flowColor = (layout.flowColorCustom && (layout.flowColorCustom.color || layout.flowColorCustom)) || "#999999";
 
+                if (!layout.qHyperCube || !layout.qHyperCube.qDataPages || !layout.qHyperCube.qDataPages[0]) {
+                    // No data yet – clear and return gracefully
+                    $element.empty();
+                    return;
+                }
                 var qData = layout.qHyperCube.qDataPages[0];
                 // Dimension Labels
                 var qDim = layout.qHyperCube.qDimensionInfo.map(function (d) {

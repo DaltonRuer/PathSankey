@@ -3,7 +3,15 @@
 	"description": "Path Sankey",
 	"icon": "extension",
 	"type": "visualization",
-	"version": 1.0,
+	"version": "1.1.0",
 	"preview" : "pathsankey.png",
-	"author": "QlikTech International AB, Modified by Bardess Group, Dalton Ruer"
+	"author": "QlikTech International AB, Modified by Bardess Group, Dalton Ruer, John Park",
+	"keywords": ["sankey", "path", "flow", "visualization", "qlik"],
+	"dependencies": {
+		"qlik-sense": ">=2020.06"
+	},
+	"homepage": "https://github.com/Parkman328/PathSankey",
+	"repository": "https://github.com/Parkman328/PathSankey",
+	"support": "https://github.com/Parkman328/PathSankey/issues",
+	"license": "MIT"
 }
