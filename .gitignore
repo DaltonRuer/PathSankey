@@ -28,42 +28,19 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# Benchmark Results
-BenchmarkDotNet.Artifacts/
+# Node.js dependencies
+node_modules/
+package-lock.json
 
-# .NET Core
-project.lock.json
-project.fragment.lock.json
-artifacts/
-**/Properties/launchSettings.json
+# Qlik specific
+*.qvf
 
-*_i.c
-*_p.c
-*_i.h
-*.ilk
-*.meta
-*.obj
-*.pch
-*.pdb
-*.pgc
-*.pgd
-*.rsp
-*.sbr
-*.tlb
-*.tli
-*.tlh
-*.tmp
-*.tmp_proj
-*.log
-*.vspscc
-*.vssscc
-.builds
-*.pidb
-*.svclog
-*.scc
+# Backup files
+*.bak
+*.backup
 
-# Chutzpah Test files
-_Chutzpah*
+# Local development files
+.env
 
 # Visual C++ cache files
 ipch/
